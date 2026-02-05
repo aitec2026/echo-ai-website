@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Echo AI - 通用人格AI社交产品</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* 导航栏 */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            background: rgba(255, 255, 255, 0.98);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #6366f1;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #6366f1;
+        }
+
+        /* 英雄区域 */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="50" cy="50" r="1" fill="white" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+            opacity: 0.3;
+        }
+
+        .hero-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .hero-content .subtitle {
+            font-size: 1.25rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 3rem;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: white;
+            color: #6366f1;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: #6366f1;
+        }
+
+        .hero-visual {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .ai-avatar {
+            width: 300px;
+            height: 300px;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 8rem;
+            color: white;
+            animation: float 3s ease-in-out infinite;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* 功能特性区域 */
+        .features {
+            padding: 6rem 0;
+            background: #f8fafc;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            font-size: 1.125rem;
+            color: #64748b;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            border: 1px solid #e2e8f0;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-icon i {
+            font-size: 1.5rem;
+            color: white;
+        }
+
+        .feature-card h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card p {
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        /* 核心维度区域 */
+        .dimensions {
+            padding: 6rem 0;
+            background: white;
+        }
+
+        .dimension-item {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            margin-bottom: 4rem;
+        }
+
+        .dimension-item:nth-child(even) .dimension-content {
+            order: 2;
+        }
+
+        .dimension-item:nth-child(even) .dimension-visual {
+            order: 1;
+        }
+
+        .dimension-content h3 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 1rem;
+        }
+
+        .dimension-content .subtitle {
+            font-size: 1.125rem;
+            color: #6366f1;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .dimension-content p {
+            color: #64748b;
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+
+        .dimension-features {
+            list-style: none;
+        }
+
+        .dimension-features li {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+            color: #64748b;
+        }
+
+        .dimension-features li i {
+            color: #10b981;
+            margin-top: 0.25rem;
+        }
+
+        .dimension-visual {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .visual-element {
+            width: 200px;
+            height: 200px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: white;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .visual-1 { background: linear-gradient(135deg, #ff6b6b, #ee5a24); }
+        .visual-2 { background: linear-gradient(135deg, #4ecdc4, #44bd87); }
+        .visual-3 { background: linear-gradient(135deg, #a55eea, #8b5cf6); }
+        .visual-4 { background: linear-gradient(135deg, #feca57, #ff9ff3); }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* 心理评估等级 */
+        .psychology-levels {
+            padding: 6rem 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .levels-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .level-card {
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(15px);
+            padding: 2rem;
+            border-radius: 16px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .level-card:hover {
+            background: rgba(255, 255, 255, 0.35);
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .level-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #fbbf24;
+            margin-bottom: 0.75rem;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .level-title {
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            font-size: 1.125rem;
+            color: white;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        .level-description {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.95);
+            line-height: 1.5;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+        }
+
+        /* 技术架构 */
+        .architecture {
+            padding: 6rem 0;
+            background: #f8fafc;
+        }
+
+        .arch-diagram {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .arch-layer {
+            background: white;
+            padding: 2rem;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            border: 2px solid #e2e8f0;
+            transition: all 0.3s ease;
+        }
+
+        .arch-layer:hover {
+            border-color: #6366f1;
+            transform: translateY(-5px);
+        }
+
+        .arch-layer h4 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 1rem;
+        }
+
+        .arch-layer .icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .layer-1 .icon { color: #ef4444; }
+        .layer-2 .icon { color: #3b82f6; }
+        .layer-3 .icon { color: #10b981; }
+
+        /* 投资亮点 */
+        .investment {
+            padding: 6rem 0;
+            background: white;
+        }
+
+        .investment-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .investment-card {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .investment-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #6366f1;
+            margin-bottom: 0.5rem;
+        }
+
+        .investment-label {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+        }
+
+        .investment-description {
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+
+        /* CTA区域 */
+        .cta-section {
+            padding: 6rem 0;
+            background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .cta-section p {
+            font-size: 1.125rem;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* 页脚 */
+        .footer {
+            background: #0f172a;
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+        }
+
+        .footer p {
+            opacity: 0.7;
+        }
+
+        /* 联系弹窗 */
+        .contact-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px);
+            z-index: 2000;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .contact-modal.show {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            padding: 3rem;
+            max-width: 500px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+            animation: slideUp 0.3s ease;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: #64748b;
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .modal-close:hover {
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        .modal-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .modal-header h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+        }
+
+        .modal-header p {
+            color: #64748b;
+        }
+
+        .contact-info {
+            margin-bottom: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: #f8fafc;
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .contact-item:hover {
+            background: #e2e8f0;
+        }
+
+        .contact-icon {
+            width: 40px;
+            height: 40px;
+            background: #6366f1;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .contact-details h4 {
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 0.25rem;
+        }
+
+        .contact-details p {
+            color: #64748b;
+            font-size: 0.9rem;
+            margin: 0;
+        }
+
+        .qr-section {
+            text-align: center;
+            padding: 1.5rem;
+            background: #f8fafc;
+            border-radius: 12px;
+        }
+
+        .qr-section h4 {
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 1rem;
+        }
+
+        .qr-placeholder {
+            width: 200px;
+            height: 200px;
+            background: #e2e8f0;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            color: #64748b;
+            font-size: 0.9rem;
+            text-align: center;
+            line-height: 1.4;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from { 
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 2rem;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .dimension-item {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .dimension-item:nth-child(even) .dimension-content,
+            .dimension-item:nth-child(even) .dimension-visual {
+                order: initial;
+            }
+
+            .arch-diagram {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        /* 滚动动画 */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="logo">Echo AI</div>
+            <ul class="nav-links">
+                <li><a href="#home">首页</a></li>
+                <li><a href="#features">功能</a></li>
+                <li><a href="#dimensions">核心技术</a></li>
+                <li><a href="#investment">投资亮点</a></li>
+                <li><a href="#contact">联系我们</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- 英雄区域 -->
+    <section class="hero" id="home">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1>Echo AI<br>通用人格AI</h1>
+                <p class="subtitle">具备拟人化行为、长期记忆和自我进化能力的完整智能体系统，为负面情绪人群提供隐私性强、陪伴性高的心理疗愈服务</p>
+                <div class="cta-buttons">
+                    <a href="#investment" class="btn btn-primary">
+                        <i class="fas fa-chart-line"></i>
+                        投资机会
+                    </a>
+                    <a href="#features" class="btn btn-secondary">
+                        <i class="fas fa-play"></i>
+                        了解更多
+                    </a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="ai-avatar">
+                    <i class="fas fa-brain"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 功能特性 -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2>革命性的AI社交体验</h2>
+                <p>Echo AI突破传统AI助手的局限，打造真正的数字生命体，提供前所未有的情感陪伴和心理疗愈服务</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <h3>主动交互</h3>
+                    <p>突破"用户发起对话"的传统模式，AI主动关心用户状态，通过WebSocket实时推送，像真人朋友一样主动交流</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3>情感陪伴</h3>
+                    <p>基于ENFP人格引擎，提供温暖的情感支持。支持表情包互动，消息拆分发送，模拟真实聊天体验</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3>智能记忆</h3>
+                    <p>ETL事实提取和RAG检索技术，自动构建用户画像，记住每一次对话，提供个性化的长期陪伴服务</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>隐私保护</h3>
+                    <p>端到端加密通信，本地化人格模型，确保用户隐私安全。专业的风控系统过滤潜在风险内容</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3>自我进化</h3>
+                    <p>DPO数据闭环系统，通过用户反馈持续优化AI表现，让每一次对话都成为AI成长的养分</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <h3>专业疗愈</h3>
+                    <p>4级心理评估体系，针对不同情绪状态提供专业化的心理支持，从日常吐槽到危机干预全覆盖</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 四大核心维度 -->
+    <section class="dimensions" id="dimensions">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2>四大核心技术维度</h2>
+                <p>Echo AI的技术架构分为四个核心层面，每一层都代表着AI社交领域的技术突破</p>
+            </div>
+
+            <div class="dimension-item fade-in">
+                <div class="dimension-content">
+                    <div class="subtitle">第一维度</div>
+                    <h3>拟人化交互层</h3>
+                    <p>这是用户直接感知的层面，重点在于打破传统AI的被动模式，让AI像真人一样主动交流。基于ENFP人格引擎和心理咨询师能力，构建真正的数字生命体。</p>
+                    <ul class="dimension-features">
+                        <li><i class="fas fa-check"></i>主动发起对话，分析用户状态</li>
+                        <li><i class="fas fa-check"></i>WebSocket实时消息推送</li>
+                        <li><i class="fas fa-check"></i>消息拆分模拟真人打字习惯</li>
+                        <li><i class="fas fa-check"></i>表情包系统增强情绪感染力</li>
+                        <li><i class="fas fa-check"></i>4级心理评估动态响应</li>
+                    </ul>
+                </div>
+                <div class="dimension-visual">
+                    <div class="visual-element visual-1">
+                        <i class="fas fa-user-friends"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dimension-item fade-in">
+                <div class="dimension-content">
+                    <div class="subtitle">第二维度</div>
+                    <h3>认知与智能层</h3>
+                    <p>采用"云端大脑 + 本地人设"的混合架构，兼顾智商与个性。通过双模型协作，确保既有强大的理解能力，又保持独特的人格特色。</p>
+                    <ul class="dimension-features">
+                        <li><i class="fas fa-check"></i>DeepSeek思考引擎提供逻辑推理</li>
+                        <li><i class="fas fa-check"></i>本地Ollama模型人设润色</li>
+                        <li><i class="fas fa-check"></i>ETL事实提取构建用户画像</li>
+                        <li><i class="fas fa-check"></i>RAG检索增强生成技术</li>
+                        <li><i class="fas fa-check"></i>长期记忆回响系统</li>
+                    </ul>
+                </div>
+                <div class="dimension-visual">
+                    <div class="visual-element visual-2">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dimension-item fade-in">
+                <div class="dimension-content">
+                    <div class="subtitle">第三维度</div>
+                    <h3>进化与训练层</h3>
+                    <p>Echo AI最硬核的技术突破，拥有完整的自我优化闭环。通过内测反馈系统和DPO数据收集，实现持续的自我进化和优化。</p>
+                    <ul class="dimension-features">
+                        <li><i class="fas fa-check"></i>专门的内测页面实时评估</li>
+                        <li><i class="fas fa-check"></i>BetaFeedbackStore自动数据收集</li>
+                        <li><i class="fas fa-check"></i>DPO直接偏好优化数据集</li>
+                        <li><i class="fas fa-check"></i>无需人工清洗的数据闭环</li>
+                        <li><i class="fas fa-check"></i>持续微调优化模型表现</li>
+                    </ul>
+                </div>
+                <div class="dimension-visual">
+                    <div class="visual-element visual-3">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dimension-item fade-in">
+                <div class="dimension-content">
+                    <div class="subtitle">第四维度</div>
+                    <h3>基础架构与安全</h3>
+                    <p>稳定可靠的技术基础设施，确保系统的安全性、稳定性和可扩展性。专业的风控系统和异步调度保证服务质量。</p>
+                    <ul class="dimension-features">
+                        <li><i class="fas fa-check"></i>RiskEvaluator风险内容过滤</li>
+                        <li><i class="fas fa-check"></i>EchoScheduler异步任务调度</li>
+                        <li><i class="fas fa-check"></i>高可用架构设计</li>
+                        <li><i class="fas fa-check"></i>端到端数据加密</li>
+                        <li><i class="fas fa-check"></i>实时监控和告警系统</li>
+                    </ul>
+                </div>
+                <div class="dimension-visual">
+                    <div class="visual-element visual-4">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 心理评估等级 -->
+    <section class="psychology-levels">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2>4级心理评估体系</h2>
+                <p style="color: rgba(255, 255, 255, 0.95); font-size: 1.125rem; font-weight: 500; text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);">基于专业心理学理论，构建动态用户心理评估体系，针对不同心理状态提供精准的情感支持</p>
+            </div>
+            <div class="levels-grid">
+                <div class="level-card fade-in">
+                    <div class="level-number">1级</div>
+                    <div class="level-title">日常吐槽</div>
+                    <div class="level-description">小烦恼，一同吐槽缓解情绪</div>
+                </div>
+                <div class="level-card fade-in">
+                    <div class="level-number">2级</div>
+                    <div class="level-title">压力焦虑，情绪低落</div>
+                    <div class="level-description">提供支持和适度调侃</div>
+                </div>
+                <div class="level-card fade-in">
+                    <div class="level-number">3级</div>
+                    <div class="level-title">自我怀疑，轻中度抑郁</div>
+                    <div class="level-description">肯定价值，重构认知</div>
+                </div>
+                <div class="level-card fade-in">
+                    <div class="level-number">4级</div>
+                    <div class="level-title">严重抑郁，危机状态</div>
+                    <div class="level-description">全力托住，危机干预</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 技术架构 -->
+    <section class="architecture">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2>混合智能架构</h2>
+                <p>云端大脑与本地人设的完美结合，兼顾智能水平与个性化体验</p>
+            </div>
+            <div class="arch-diagram">
+                <div class="arch-layer layer-1 fade-in">
+                    <div class="icon">
+                        <i class="fas fa-cloud"></i>
+                    </div>
+                    <h4>云端大脑</h4>
+                    <p>DeepSeek大模型提供强大的逻辑推理和理解能力，处理复杂的对话场景</p>
+                </div>
+                <div class="arch-layer layer-2 fade-in">
+                    <div class="icon">
+                        <i class="fas fa-desktop"></i>
+                    </div>
+                    <h4>本地人设</h4>
+                    <p>Ollama本地模型进行人格润色，确保语气和个性完全符合Echo设定</p>
+                </div>
+                <div class="arch-layer layer-3 fade-in">
+                    <div class="icon">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <h4>记忆系统</h4>
+                    <p>ETL提取+RAG检索，构建长期记忆和个性化用户画像</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 投资亮点 -->
+    <section class="investment" id="investment">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2>投资亮点与市场机会</h2>
+                <p>Echo AI代表着AI社交和心理健康服务的未来趋势，具有巨大的市场潜力和投资价值</p>
+            </div>
+            <div class="investment-grid">
+                <div class="investment-card fade-in">
+                    <div class="investment-number">1000亿+</div>
+                    <div class="investment-label">市场规模</div>
+                    <div class="investment-description">全球心理健康服务市场预计2030年达到1000亿美元</div>
+                </div>
+                <div class="investment-card fade-in">
+                    <div class="investment-number">3.5亿+</div>
+                    <div class="investment-label">目标用户</div>
+                    <div class="investment-description">中国有超过3.5亿人存在不同程度的心理健康问题</div>
+                </div>
+                <div class="investment-card fade-in">
+                    <div class="investment-number">24/7</div>
+                    <div class="investment-label">服务可用性</div>
+                    <div class="investment-description">AI服务突破传统心理咨询的时间和地域限制</div>
+                </div>
+                <div class="investment-card fade-in">
+                    <div class="investment-number">90%+</div>
+                    <div class="investment-label">成本优势</div>
+                    <div class="investment-description">相比传统心理咨询，AI服务成本降低90%以上</div>
+                </div>
+                <div class="investment-card fade-in">
+                    <div class="investment-number">独创</div>
+                    <div class="investment-label">技术壁垒</div>
+                    <div class="investment-description">主动交互+长期记忆+自我进化的完整技术体系</div>
+                </div>
+                <div class="investment-card fade-in">
+                    <div class="investment-number">B2C+B2B</div>
+                    <div class="investment-label">商业模式</div>
+                    <div class="investment-description">个人订阅+企业EAP+医疗机构合作多元化盈利</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA区域 -->
+    <section class="cta-section" id="contact">
+        <div class="container">
+            <h2>加入AI社交的未来</h2>
+            <p>Echo AI正在重新定义人工智能与人类的交互方式，我们诚邀有远见的投资者和合作伙伴共同开创AI社交的新时代</p>
+            <div class="cta-buttons">
+                <button onclick="openContactModal()" class="btn btn-primary">
+                    <i class="fas fa-envelope"></i>
+                    联系投资
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 联系弹窗 -->
+    <div class="contact-modal" id="contactModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeContactModal()">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="modal-header">
+                <h3>联系我们</h3>
+                <p>欢迎投资人和合作伙伴与我们联系</p>
+            </div>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div class="contact-details">
+                        <h4>联系邮箱</h4>
+                        <p>echotec2026@163.com</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <div class="contact-details">
+                        <h4>商务合作</h4>
+                        <p>echotec2026@163.com</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 Echo AI. 通用人格AI项目 - 重新定义AI社交体验</p>
+        </div>
+    </footer>
+
+    <script>
+        // 导航栏滚动效果
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // 滚动动画
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // 观察所有需要动画的元素
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // 数字动画效果
+        function animateNumbers() {
+            const numbers = document.querySelectorAll('.investment-number');
+            numbers.forEach(number => {
+                const text = number.textContent;
+                if (text.includes('+') || text.includes('%')) {
+                    const numValue = parseInt(text.replace(/[^0-9]/g, ''));
+                    if (numValue) {
+                        let current = 0;
+                        const increment = numValue / 50;
+                        const timer = setInterval(() => {
+                            current += increment;
+                            if (current >= numValue) {
+                                current = numValue;
+                                clearInterval(timer);
+                            }
+                            number.textContent = text.replace(numValue, Math.floor(current));
+                        }, 30);
+                    }
+                }
+            });
+        }
+
+        // 当投资亮点区域进入视野时启动数字动画
+        const investmentSection = document.querySelector('.investment');
+        const investmentObserver = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateNumbers();
+                    investmentObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        if (investmentSection) {
+            investmentObserver.observe(investmentSection);
+        }
+
+        // 联系弹窗功能
+        function openContactModal() {
+            const modal = document.getElementById('contactModal');
+            modal.classList.add('show');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeContactModal() {
+            const modal = document.getElementById('contactModal');
+            modal.classList.remove('show');
+            document.body.style.overflow = 'auto';
+        }
+
+        // 点击弹窗外部关闭
+        document.getElementById('contactModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeContactModal();
+            }
+        });
+
+        // ESC键关闭弹窗
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeContactModal();
+            }
+        });
+    </script>
+</body>
+</html>
